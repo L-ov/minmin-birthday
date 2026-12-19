@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF7EE">
+  <meta name="description" content="给敏敏的第一个生日网页：把六个月的聊天，慢慢讲给你听。">
+  <meta property="og:title" content="敏敏，生日快乐">
+  <meta property="og:description" content="我遇到你的第一次生日。打开我们的故事。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://l-ov.github.io/minmin-birthday/">
+  <link rel="canonical" href="https://l-ov.github.io/minmin-birthday/">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="敏敏生日快乐">
+  <title>敏敏，生日快乐</title>
+  <style>
+    /* ============================================================
+       基础变量与重置
+       ============================================================ */
+    :root {
+      --cream: #FFF8EF;
+      --cream-deep: #FFF1E2;
+      --paper: #FFFDF8;
+      --peach: #F6A279;
+      --peach-deep: #EB8564;
+      --peach-soft: #FFE2D1;
+      --pink: #F4B8B6;
+      --pink-soft: #FFE5E1;
+      --rose: #D97B72;
+      --ink: #5E4338;
+      --ink-soft: #7A5B4D;
+      --muted: #A18475;
+      --line: rgba(224, 145, 112, 0.18);
+      --shadow: 0 18px 50px rgba(198, 113, 84, 0.12);
+      --shadow-soft: 0 10px 28px rgba(198, 113, 84, 0.09);
+      --font-hand: "STKaiti", "KaiTi", "Kaiti SC", "STSong", "Songti SC", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(255, 210, 190, 0.55), transparent 32rem),
+        radial-gradient(circle at 94% 12%, rgba(255, 228, 180, 0.45), transparent 28rem),
+        radial-gradient(circle at 50% 100%, rgba(255, 218, 208, 0.42), transparent 36rem),
+        var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    ::selection {
+      background: var(--peach-soft);
+      color: var(--ink);
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(235, 133, 100, 0.38);
+      outline-offset: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ============================================================
+       背景里缓慢漂浮的暖色光斑
+       ============================================================ */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      filter: blur(6px);
+      opacity: 0.55;
+      animation: float 14s ease-in-out infinite;
+    }
+
+    .orb-one {
+      width: 16rem;
+      height: 16rem;
+      top: 12%;
+      left: -7rem;
+      background: radial-gradient(circle at 35% 35%, #FFE3CD, #FFD9C7 66%, rgba(255, 217, 199, 0));
+    }
+
+    .orb-two {
+      width: 19rem;
+      height: 19rem;
+      top: 42%;
+      right: -10rem;
+      background: radial-gradient(circle at 40% 40%, #FFE2E0, #FFD7D5 62%, rgba(255, 215, 213, 0));
+      animation-delay: -4s;
+    }
+
+    .orb-three {
+      width: 13rem;
+      height: 13rem;
+      bottom: -5rem;
+      left: 20%;
+      background: radial-gradient(circle at 50% 50%, #FFF0C7, #FFE7B5 64%, rgba(255, 231, 181, 0));
+      animation-delay: -8s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -18px, 0) scale(1.05); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       封面
+       ============================================================ */
+    .cover {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 36px 20px 78px;
+    }
+
+    .cover-card {
+      position: relative;
+      width: min(720px, 100%);
+      padding: clamp(38px, 7vw, 68px) clamp(24px, 6vw, 62px) clamp(34px, 6vw, 54px);
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(255, 236, 218, 0.9), transparent 24rem),
+        linear-gradient(145deg, rgba(255, 253, 248, 0.96), rgba(255, 246, 238, 0.9));
+      box-shadow: 0 30px 80px rgba(196, 112, 84, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .cover-card::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(235, 147, 118, 0.14);
+      border-radius: 27px;
+      pointer-events: none;
+    }
+
+    .cover-card::after {
+      content: "";
+      position: absolute;
+      width: 20rem;
+      height: 20rem;
+      right: -10rem;
+      bottom: -13rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 210, 193, 0.46), rgba(255, 210, 193, 0));
+      pointer-events: none;
+    }
+
+    .cover-stamp {
+      position: absolute;
+      top: 28px;
+      right: 30px;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(232, 133, 100, 0.4);
+      border-radius: 50%;
+      color: var(--peach-deep);
+      font-family: var(--font-hand);
+      font-size: 18px;
+      letter-spacing: 0.03em;
+      transform: rotate(-9deg);
+    }
+
+    .cover-stamp::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(232, 133, 100, 0.28);
+      border-radius: 50%;
+    }
+
+    .cover-eyebrow {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+    }
+
+    .cover h1 {
+      margin: 22px 0 12px;
+      color: #684233;
+      font-family: var(--font-hand);
+      font-size: clamp(48px, 10vw, 86px);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: 0.03em;
+    }
+
+    .cover h1 span {
+      display: inline-block;
+      color: var(--peach-deep);
+    }
+
+    .cover-subtitle {
+      margin: 0;
+      color: var(--rose);
+      font-family: var(--font-hand);
+      font-size: clamp(20px, 3.5vw, 28px);
+      letter-spacing: 0.08em;
+    }
+
+    .cover-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px auto 20px;
+      color: var(--peach-deep);
+      font-size: 16px;
+    }
+
+    .cover-divider::before,
+    .cover-divider::after {
+      content: "";
+      width: 54px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 133, 100, 0.4));
+    }
+
+    .cover-divider::after { transform: rotate(180deg); }
+
+    .cover-desc {
+      max-width: 30rem;
+      margin: 0 auto;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .cover-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 28px;
+      color: #FFFDF8;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #F6A279, #ED8768);
+      box-shadow: 0 13px 28px rgba(231, 126, 97, 0.27);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 17px 34px rgba(231, 126, 97, 0.33);
+      filter: saturate(1.03);
+    }
+
+    .btn:active { transform: translateY(0) scale(0.98); }
+
+    .btn .arrow {
+      display: inline-block;
+      animation: bob 1.7s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    .cover-btn { margin-top: 30px; }
+
+    .scroll-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .scroll-hint::after {
+      content: "";
+      width: 1px;
+      height: 26px;
+      background: linear-gradient(var(--peach), transparent);
+      animation: scroll-line 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-line {
+      0%, 100% { opacity: 0.25; transform: scaleY(0.55); transform-origin: top; }
+      50% { opacity: 0.9; transform: scaleY(1); transform-origin: top; }
+    }
+
+    /* ============================================================
+       通用版块
+       ============================================================ */
+    .section {
+      padding: 96px 20px;
+    }
+
+    .section-inner {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin: 0 auto 54px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--peach-deep);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+
+    .section-kicker::before,
+    .section-kicker::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: rgba(232, 133, 100, 0.38);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: #674334;
+      font-family: var(--font-hand);
+      font-size: clamp(34px, 5.4vw, 50px);
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: 0.03em;
+    }
+
+    .section-head p {
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.9;
+      text-wrap: balance;
+    }
+
+    /* ============================================================
+       时间线
+       ============================================================ */
+    .timeline {
+      position: relative;
+      width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 6px 0 4px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to bottom,
+        rgba(243, 187, 166, 0),
+        rgba(243, 187, 166, 0.9) 8%,
+        rgba(243, 187, 166, 0.9) 92%,
+        rgba(243, 187, 166, 0)
+      );
+      transform: translateX(-1px);
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      margin-bottom: 42px;
+      padding: 0 32px;
+    }
+
+    .timeline-item:nth-child(odd) { left: 0; }
+    .timeline-item:nth-child(even) { left: 50%; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      top: 27px;
+      width: 13px;
+      height: 13px;
+      border: 4px solid var(--cream);
+      border-radius: 50%;
+      background: var(--peach-deep);
+      box-shadow: 0 0 0 5px rgba(235, 133, 100, 0.12);
+      z-index: 2;
+    }
+
+    .timeline-item:nth-child(odd)::before { right: -10.5px; }
+    .timeline-item:nth-child(even)::before { left: -10.5px; }
+
+    .timeline-card {
+      position: relative;
+      padding: 21px 22px 19px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 24px;
+      background: rgba(255, 253, 249, 0.9);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(198, 113, 84, 0.14);
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-meta { flex-direction: row-reverse; }
+
+    .timeline-date {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #B36E57;
+      background: #FFF0E7;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .timeline-month {
+      color: rgba(235, 133, 100, 0.78);
+      font-family: var(--font-hand);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .timeline-quote {
+      margin: 0;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+    }
+
+    .timeline-quote::before {
+      content: "“";
+      color: rgba(235, 133, 100, 0.45);
+      font-family: var(--font-hand);
+      font-size: 28px;
+      line-height: 0;
+      margin-right: 2px;
+      vertical-align: -7px;
+    }
+
+    .timeline-note {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(219, 146, 117, 0.27);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .note-label {
+      margin-right: 5px;
+      color: var(--peach-deep);
+      font-family: var(--font-hand);
+      font-size: 12px;
+    }
+
+    /* ============================================================
+       回忆卡牌
+       ============================================================ */
+    .memory-section { padding-top: 80px; }
+
+    .draw-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .draw-stage {
+      position: relative;
+      width: min(416px, 86vw);
+      margin-bottom: 30px;
+    }
+
+    /* 背后的第二张牌，制造一点牌堆感 */
+    .draw-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 30px;
+      background: linear-gradient(150deg, #FFE6D6, #FFD5D1);
+      box-shadow: 0 18px 42px rgba(192, 108, 78, 0.12);
+      transform: rotate(-4deg) translateY(12px);
+      z-index: 0;
+    }
+
+    .draw-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      perspective: 1200px;
+      cursor: pointer;
+      outline: none;
+      border-radius: 30px;
+      transition: transform 0.35s ease;
+    }
+
+    .draw-card:hover { transform: translateY(-4px) rotate(-0.4deg); }
+
+    .draw-card:focus-visible {
+      outline: 3px solid rgba(235, 133, 100, 0.45);
+      outline-offset: 8px;
+    }
+
+    .draw-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      transform-style: preserve-3d;
+      transition: transform 0.64s cubic-bezier(0.2, 0.78, 0.2, 1);
+    }
+
+    .draw-card.is-flipped .draw-card-inner { transform: rotateY(180deg); }
+
+    .draw-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 34px 32px 28px;
+      overflow: hidden;
+      border-radius: 30px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .draw-front {
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background:
+        radial-gradient(circle at 86% 10%, rgba(255, 224, 209, 0.8), transparent 12rem),
+        var(--paper);
+      box-shadow: 0 20px 58px rgba(189, 106, 78, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .draw-front::before {
+      content: "“";
+      position: absolute;
+      top: 26px;
+      left: 26px;
+      color: rgba(235, 133, 100, 0.22);
+      font-family: var(--font-hand);
+      font-size: 80px;
+      line-height: 0.8;
+    }
+
+    .draw-front::after {
+      content: "♡";
+      position: absolute;
+      right: 26px;
+      bottom: 20px;
+      color: rgba(235, 133, 100, 0.17);
+      font-size: 38px;
+    }
+
+    .card-eyebrow {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+    }
+
+    .draw-quote {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: clamp(25px, 5.5vw, 34px);
+      line-height: 1.65;
+      letter-spacing: 0.02em;
+      white-space: pre-line;
+      text-align: center;
+    }
+
+    .draw-quote.is-long { font-size: clamp(20px, 4.5vw, 27px); line-height: 1.7; }
+
+    .card-index {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      transform: translateX(-50%);
+    }
+
+    .draw-back {
+      color: #FFFDF8;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 10rem),
+        linear-gradient(145deg, #F7AA86, #EE8B72 55%, #F4A7A4);
+      box-shadow: 0 20px 58px rgba(189, 106, 78, 0.17);
+      transform: rotateY(180deg);
+    }
+
+    .draw-back::before,
+    .draw-back::after {
+      content: "♡";
+      position: absolute;
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .draw-back::before {
+      top: 22px;
+      left: 26px;
+      font-size: 46px;
+      transform: rotate(-14deg);
+    }
+
+    .draw-back::after {
+      right: 30px;
+      bottom: 28px;
+      font-size: 64px;
+      transform: rotate(12deg);
+    }
+
+    .back-heart {
+      font-size: 58px;
+      line-height: 1;
+      opacity: 0.92;
+    }
+
+    .back-text {
+      margin: 20px 0 0;
+      font-family: var(--font-hand);
+      font-size: 24px;
+      line-height: 1.7;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .draw-btn { min-width: 190px; }
+
+    .draw-btn[disabled] {
+      cursor: wait;
+      opacity: 0.72;
+      transform: none;
+    }
+
+    .draw-hint {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    /* ============================================================
+       词云
+       ============================================================ */
+    .word-section { padding-top: 78px; }
+
+    .word-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      align-content: center;
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      gap: 14px 25px;
+      min-height: 240px;
+      padding: 38px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(255, 231, 214, 0.9), transparent 17rem),
+        radial-gradient(circle at 84% 80%, rgba(255, 224, 222, 0.76), transparent 18rem),
+        rgba(255, 253, 248, 0.78);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(12px);
+    }
+
+    .word {
+      display: inline-block;
+      border: 0;
+      padding: 0 3px;
+      background: transparent;
+      color: var(--word-color, var(--peach-deep));
+      font-family: var(--font-hand);
+      font-size: clamp(15px, var(--word-size, 24px), 46px);
+      font-weight: 400;
+      line-height: 1.15;
+      cursor: pointer;
+      opacity: 0.86;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .word:hover {
+      opacity: 1;
+      color: var(--peach-deep);
+      transform: rotate(0deg) scale(1.08);
+    }
+
+    .word:active { transform: scale(0.96); }
+
+    .word-hint {
+      margin: 22px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ============================================================
+       结尾信与最终祝福
+       ============================================================ */
+    .letter-section { padding-bottom: 72px; }
+
+    .letter-card {
+      position: relative;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: clamp(38px, 6vw, 58px) clamp(26px, 6vw, 62px) clamp(32px, 5vw, 48px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      background:
+        linear-gradient(120deg, rgba(255, 250, 243, 0.96), rgba(255, 252, 247, 0.96)),
+        var(--paper);
+      box-shadow: 0 24px 60px rgba(190, 107, 80, 0.13);
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 86px;
+      height: 24px;
+      border-radius: 2px;
+      background: rgba(246, 190, 169, 0.48);
+      box-shadow: 0 3px 9px rgba(173, 94, 68, 0.08);
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    .letter-lines {
+      color: var(--ink-soft);
+      font-family: var(--font-hand);
+      font-size: clamp(17px, 2.6vw, 21px);
+      line-height: 2.15;
+      letter-spacing: 0.02em;
+    }
+
+    .letter-line {
+      margin: 0;
+    }
+
+    .letter-line.salutation {
+      margin-bottom: 4px;
+      color: #B36E57;
+      font-size: 1.18em;
+      line-height: 1.9;
+    }
+
+    .letter-line.signature {
+      margin-top: 18px;
+      color: var(--muted);
+      text-align: right;
+      font-size: 0.88em;
+    }
+
+    .letter-gap { height: 12px; }
+
+    .finale {
+      position: relative;
+      width: min(680px, 100%);
+      margin: 52px auto 0;
+      padding: 30px 24px 34px;
+      text-align: center;
+      border-radius: 30px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .finale-title {
+      margin: 0;
+      color: var(--ink-soft);
+      font-family: var(--font-hand);
+      font-size: clamp(20px, 3.4vw, 28px);
+      text-wrap: balance;
+    }
+
+    .finale-hint {
+      margin: 8px 0 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bloom-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 190px;
+      border: 1px solid rgba(235, 133, 100, 0.23);
+      border-radius: 999px;
+      padding: 15px 28px;
+      color: #FFFDF8;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #F39B76, #EC7E70);
+      box-shadow: 0 13px 34px rgba(231, 123, 101, 0.29);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bloom-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 38px rgba(231, 123, 101, 0.34);
+    }
+
+    .bloom-btn:active { transform: scale(0.97); }
+
+    .bloom-btn .heart-icon {
+      display: inline-block;
+      animation: heartbeat 1.7s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .finale-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 16rem;
+      height: 16rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 192, 0.48), rgba(255, 214, 192, 0));
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: -1;
+      animation: glow-pulse 5s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.92); }
+      50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    .footer {
+      padding: 0 20px 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 2;
+    }
+
+    .footer strong {
+      color: var(--peach-deep);
+      font-family: var(--font-hand);
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    /* ============================================================
+       词云弹窗
+       ============================================================ */
+    .word-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .word-modal[hidden] { display: none; }
+
+    .word-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(86, 51, 42, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-card {
+      position: relative;
+      width: min(520px, 100%);
+      padding: 38px 30px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(255, 226, 210, 0.8), transparent 12rem),
+        var(--paper);
+      box-shadow: 0 32px 80px rgba(91, 49, 38, 0.23);
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .word-modal.is-open .modal-card { transform: translateY(0) scale(1); }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(219, 146, 117, 0.22);
+      border-radius: 50%;
+      color: var(--muted);
+      background: rgba(255, 253, 248, 0.86);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--peach-deep);
+      background: #FFF3E9;
+      transform: rotate(5deg);
+    }
+
+    .modal-label {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+
+    .modal-word {
+      margin: 0;
+      color: var(--peach-deep);
+      font-family: var(--font-hand);
+      font-size: 38px;
+      line-height: 1.4;
+    }
+
+    .modal-count {
+      margin: 6px 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .modal-quote {
+      margin: 0;
+      padding: 0 0 0 18px;
+      border-left: 3px solid rgba(235, 133, 100, 0.34);
+      color: var(--ink);
+      font-family: var(--font-hand);
+      font-size: 22px;
+      line-height: 1.85;
+      white-space: pre-line;
+    }
+
+    /* ============================================================
+       点击绽放的小爱心
+       ============================================================ */
+    .heart-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .heart-particle {
+      position: fixed;
+      left: 0;
+      top: 0;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: heart-burst 1.05s cubic-bezier(0.15, 0.68, 0.34, 1.18) forwards;
+    }
+
+    @keyframes heart-burst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+      }
+      72% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(
+            calc(-50% + var(--tx)),
+            calc(-50% + var(--ty))
+          )
+          scale(var(--scale, 1))
+          rotate(var(--rot, 0deg));
+      }
+    }
+
+    /* ============================================================
+       进入动画
+       ============================================================ */
+    html.js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.95s ease,
+        transform 0.95s cubic-bezier(0.2, 0.72, 0.2, 1);
+      transition-delay: var(--delay, 0s);
+    }
+
+    /* 封面在首屏直接播放一次入场，不依赖滚动观察器 */
+    html.js .cover-card {
+      animation: cover-enter 1.05s cubic-bezier(0.2, 0.72, 0.2, 1) 0.1s both;
+    }
+
+    @keyframes cover-enter {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    html.js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    html.js .letter-line {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+      transition-delay: calc(var(--line-index, 0) * 0.16s);
+    }
+
+    html.js .letter-card.is-visible .letter-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       手机竖屏适配
+       ============================================================ */
+    @media (max-width: 720px) {
+      .cover {
+        padding: 24px 16px 68px;
+      }
+
+      .cover-card {
+        border-radius: 30px;
+        padding-top: 46px;
+      }
+
+      .cover-card::before { inset: 11px; border-radius: 21px; }
+
+      .cover-stamp {
+        top: 20px;
+        right: 20px;
+        width: 54px;
+        height: 54px;
+        font-size: 15px;
+      }
+
+      .cover-eyebrow { font-size: 10px; }
+      .cover h1 { margin-top: 18px; }
+      .cover-subtitle { font-size: 19px; }
+      .cover-desc { font-size: 13px; line-height: 1.9; }
+
+      .section { padding: 76px 16px; }
+
+      .section-head { margin-bottom: 40px; }
+      .section-head h2 { font-size: 35px; }
+      .section-head p { font-size: 12.5px; }
+
+      .timeline-item {
+        margin-bottom: 28px;
+        padding: 0 10px;
+      }
+
+      .timeline-item::before {
+        top: 21px;
+        width: 10px;
+        height: 10px;
+        border-width: 3px;
+        box-shadow: 0 0 0 4px rgba(235, 133, 100, 0.11);
+      }
+
+      .timeline-item:nth-child(odd)::before { right: -8.5px; }
+      .timeline-item:nth-child(even)::before { left: -8.5px; }
+
+      .timeline-card {
+        padding: 14px 13px 13px;
+        border-radius: 18px;
+      }
+
+      .timeline-meta { margin-bottom: 9px; gap: 6px; }
+      .timeline-date { padding: 2px 7px; font-size: 9.5px; }
+      .timeline-month { font-size: 15px; }
+      .timeline-quote { font-size: 12.8px; line-height: 1.75; }
+      .timeline-quote::before { font-size: 22px; vertical-align: -5px; }
+      .timeline-note { margin-top: 10px; padding-top: 9px; font-size: 11px; line-height: 1.75; }
+      .note-label { font-size: 10.5px; }
+
+      .draw-stage { width: min(340px, 82vw); }
+      .draw-stage::before { border-radius: 24px; }
+      .draw-card, .draw-card-inner, .draw-face { border-radius: 24px; }
+      .draw-face { padding: 28px 24px 24px; }
+      .draw-quote { font-size: 26px; }
+      .draw-quote.is-long { font-size: 20px; }
+      .card-index { bottom: 17px; font-size: 10px; }
+
+      .word-cloud {
+        gap: 11px 17px;
+        min-height: 260px;
+        padding: 28px 18px;
+        border-radius: 26px;
+      }
+
+      .word { font-size: clamp(14px, var(--word-size, 20px), 40px); }
+
+      .letter-card {
+        border-radius: 22px;
+      }
+
+      .letter-lines { line-height: 2.05; }
+
+      .finale { margin-top: 38px; padding: 24px 16px 28px; }
+    }
+
+    @media (max-width: 420px) {
+      .cover h1 { font-size: 46px; }
+      .cover-card { padding-left: 20px; padding-right: 20px; }
+      .cover-stamp { width: 48px; height: 48px; font-size: 13px; }
+
+      .section-head h2 { font-size: 31px; }
+
+      .timeline-item { padding: 0 8px; }
+      .timeline-card { padding: 12px 11px; }
+      .timeline-quote { font-size: 12.2px; }
+      .timeline-note { font-size: 10.5px; }
+
+      .draw-stage { width: min(312px, 82vw); }
+      .draw-quote { font-size: 23px; }
+      .draw-quote.is-long { font-size: 18px; }
+
+      .letter-lines { font-size: 16px; }
+    }
+
+    /* 触屏设备上不要留下“粘住”的悬停效果 */
+    @media (hover: none) {
+      .btn:hover,
+      .timeline-card:hover,
+      .draw-card:hover,
+      .bloom-btn:hover {
+        transform: none;
+      }
+
+      .timeline-card:hover { box-shadow: var(--shadow-soft); }
+      .btn:hover { box-shadow: 0 13px 28px rgba(231, 126, 97, 0.27); }
+      .draw-card:hover { transform: none; }
+      .bloom-btn:hover { box-shadow: 0 13px 34px rgba(231, 123, 101, 0.29); }
+
+      .word:hover {
+        opacity: 0.86;
+        color: var(--word-color, var(--peach-deep));
+        transform: rotate(var(--tilt, 0deg));
+      }
+
+      .modal-close:hover {
+        color: var(--muted);
+        background: rgba(255, 253, 248, 0.86);
+        transform: none;
+      }
+    }
+
+    /* 尊重系统的“减少动态效果”设置 */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html.js .reveal,
+      html.js .letter-line {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      html.js .cover-card {
+        animation-delay: 0s !important;
+      }
+      /* 生日祝福的绽放保留一个更短、更小的版本 */
+      .heart-particle {
+        animation-duration: 0.5s !important;
+      }
+    }
+  </style>
+  <script>
+    // 有脚本时，先给 html 加上 js 标记，让入场动画从“未显示”开始；没有脚本就保持内容可见。
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+  <!-- 背景光斑：不参与阅读，只负责让它看起来暖一点 -->
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+  </div>
+
+  <main>
+    <!-- ==========================================================
+         模块一：封面
+         ========================================================== -->
+    <section class="cover" id="cover">
+      <div class="cover-card">
+        <div class="cover-stamp" aria-hidden="true">12.19</div>
+        <p class="cover-eyebrow">2026.12.19 · 给敏敏</p>
+        <h1>敏敏，<br><span>生日快乐</span></h1>
+        <p class="cover-subtitle">我遇到你的第一次生日</p>
+
+        <div class="cover-divider" aria-hidden="true">♡</div>
+
+        <p class="cover-desc">
+          从 2026.06.10 的第一句“学姐”开始，<br>
+          我们有 3,914 条消息，和很多不用说完的话。
+        </p>
+        <p class="cover-note">六个月 · 九十个有你的日子</p>
+
+        <button class="btn cover-btn" id="openStory" type="button">
+          打开我们的故事
+          <span class="arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">往下看看</div>
+    </section>
+
+    <!-- ==========================================================
+         模块二：时间线
+         ========================================================== -->
+    <section class="section" id="story">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <p class="section-kicker">01 · 我们的故事</p>
+          <h2>把六个月，排成一条线</h2>
+          <p>每一句都是当时说过的话，每一段旁白，都是我后来才想明白的心情。</p>
+        </header>
+        <div class="timeline" id="timeline" aria-label="六个月聊天记录时间线"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         模块三：随机抽卡彩蛋
+         ========================================================== -->
+    <section class="section memory-section" id="memories">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <p class="section-kicker">02 · 回忆盲盒</p>
+          <h2>再抽一次回忆</h2>
+          <p>有些话，过了很久再看，还是会忍不住笑一下。</p>
+        </header>
+
+        <div class="draw-area">
+          <div class="draw-stage">
+            <div class="draw-card" id="drawCard" tabindex="0" role="button" aria-label="抽取一段我们的聊天回忆">
+              <div class="draw-card-inner">
+                <div class="draw-face draw-front">
+                  <p class="card-eyebrow">我们的聊天原话</p>
+                  <p class="draw-quote" id="drawQuote" aria-live="polite"></p>
+                  <span class="card-index" id="cardIndex"></span>
+                </div>
+                <div class="draw-face draw-back">
+                  <span class="back-heart" aria-hidden="true">♡</span>
+                  <p class="back-text">正在翻开<br>一段回忆</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn draw-btn" id="drawBtn" type="button">
+            再抽一次回忆
+            <span aria-hidden="true">↻</span>
+          </button>
+          <p class="draw-hint">也可以直接点卡片</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         模块四：词云
+         ========================================================== -->
+    <section class="section word-section" id="word-cloud">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <p class="section-kicker">03 · 我们聊过的词</p>
+          <h2>这些话，出现过很多次</h2>
+          <p>字越大，说明我们越常提起。<br>点一个词，看看它藏在哪句原话里。</p>
+        </header>
+
+        <div class="word-cloud" id="wordCloud" aria-label="聊天高频词"></div>
+        <p class="word-hint">点一点任何一个词</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         模块五：结尾信
+         ========================================================== -->
+    <section class="section letter-section" id="letter">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <p class="section-kicker">04 · 写给你的信</p>
+          <h2>还有一些话，想慢慢说</h2>
+        </header>
+
+        <div class="letter-card" id="letterCard">
+          <div class="letter-lines" id="letterLines"></div>
+        </div>
+
+        <div class="finale" id="finale">
+          <span class="finale-glow" aria-hidden="true"></span>
+          <p class="finale-title">今天，想让所有的祝福都为你绽开</p>
+          <p class="finale-hint">点一下这里，或者点下面的按钮</p>
+          <button class="bloom-btn" id="bloomBtn" type="button">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            让祝福绽开
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>生日快乐，敏敏。</strong><br>
+      愿新的一岁，温柔和好运都偏向你。<br>
+      2026.12.19 · 六个月，3,914 条消息，和很多个明天
+    </footer>
+  </main>
+
+  <!-- 词云弹窗：点击词语后显示对应原话 -->
+  <div class="word-modal" id="wordModal" role="dialog" aria-modal="true" aria-labelledby="modalWord" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+      <p class="modal-label">我们聊过的词</p>
+      <h3 class="modal-word" id="modalWord"></h3>
+      <p class="modal-count" id="modalCount"></p>
+      <p class="modal-quote" id="modalQuote"></p>
+    </div>
+  </div>
+
+  <!-- 点击绽放的爱心会放在这里 -->
+  <div class="heart-layer" id="heartLayer" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       数据区：只改下面这段 JSON，就能替换全部内容。
+       timeline：时间线节点（date 日期 / quote 聊天原话 / note 我的旁白）
+       cards：随机回忆卡池（每一条都会被原样显示，可用 \n 换行）
+       words：词云（word 词语 / count 出现次数，决定字号 / example 点击后显示的原话）
+       letter：结尾信，数组里每个元素是一行
+       ============================================================ -->
+  <script id="birthday-data" type="application/json">
+  {
+    "timeline": [
+      {
+        "date": "2026.06.10",
+        "quote": "学姐，我要报考南通大学",
+        "note": "故事的第一句，是我先开口的“学姐”。那时还不知道，我们会聊成后来这样。"
+      },
+      {
+        "date": "2026.07.02",
+        "quote": "你可以来无锡找我玩哦",
+        "note": "那天我们聊了397条，是这半年里最热闹的一天。你说“来找我玩”，我记了很久。"
+      },
+      {
+        "date": "2026.08.15",
+        "quote": "等会我打完电话，然后吃个饭，咱们就来打游戏，你觉得如何",
+        "note": "你总能把“打游戏”说得像一件很正式的事。好像我答应了，今天就会变得更好一点。"
+      },
+      {
+        "date": "2026.09.30",
+        "quote": "嗯，看看秋促有没有有没有好玩的游戏",
+        "note": "九月我们各忙各的，聊天少了很多。但一句游戏，还是能自然地把话接上。"
+      },
+      {
+        "date": "2026.11.27",
+        "quote": "可爱捏",
+        "note": "看到“可爱捏”三个字的时候，我偷偷笑了一下。原来被夸，是这么让人开心的事。"
+      },
+      {
+        "date": "2026.12.18",
+        "quote": "画了好几个小时",
+        "note": "你花了好几个小时画的东西，第一时间发给我看。你的生日就要到了，这是我们认识后一起迎来的第一个生日。"
+      }
+    ],
+    "cards": [
+      "学姐，我要报考南通大学",
+      "学姐学富五车，自然担得起我的学姐",
+      "搁这儿许愿来了",
+      "我要喝古茗超A芝士葡萄",
+      "我要和星巴克抹茶星冰乐",
+      "表情包我要了",
+      "你比我大\n学长",
+      "打不打王者\n排位",
+      "不打了，打着太累了",
+      "我情绪很稳定的\n的",
+      "这个臭王者荣耀",
+      "王者荣耀你自己看看这对吗？",
+      "第一次见你打王者之后生气的",
+      "我纯菜",
+      "你可以来无锡找我玩哦",
+      "我这种屌丝配有对象吗？",
+      "没呀，我盗的",
+      "我天，看着工作量就不小",
+      "元元工作摸鱼中ing",
+      "我靠，终于洗完了，一来宿舍一堆杂物要做",
+      "我劝你慎重",
+      "好可爱",
+      "我画了2h\n白画了",
+      "谢谢你呀",
+      "晚安(。-ω-)zzz",
+      "我要睡觉了",
+      "考完试之前不能碰王者",
+      "排位加油",
+      "我是真饥饿"
+    ],
+    "words": [
+      { "word": "哈哈", "count": 66, "example": "哈哈哈哈哈哈哈哈哈" },
+      { "word": "可以", "count": 47, "example": "你可以来无锡找我玩哦" },
+      { "word": "睡觉", "count": 26, "example": "不舍得睡觉" },
+      { "word": "游戏", "count": 26, "example": "你打不打游戏" },
+      { "word": "加油", "count": 24, "example": "排位加油" },
+      { "word": "不行", "count": 19, "example": "不行了，专业知识问kimi" },
+      { "word": "王者", "count": 17, "example": "这个臭王者荣耀" },
+      { "word": "考试", "count": 14, "example": "考试让人头昏眼花" },
+      { "word": "吃饭", "count": 12, "example": "事已至此，先吃饭吧" },
+      { "word": "真的", "count": 12, "example": "真的身体健康更重要" },
+      { "word": "工作", "count": 11, "example": "元元工作摸鱼中ing" },
+      { "word": "没事", "count": 11, "example": "没事啦肯定过的" },
+      { "word": "喜欢", "count": 9, "example": "我喜欢这样叫" },
+      { "word": "可爱", "count": 8, "example": "好可爱" },
+      { "word": "学习", "count": 7, "example": "明天要开始狂学习了" },
+      { "word": "一起", "count": 7, "example": "咱俩一起俯冲" },
+      { "word": "晚安", "count": 7, "example": "晚安(。-ω-)zzz" },
+      { "word": "学姐", "count": 6, "example": "学姐，我要报考南通大学" },
+      { "word": "排位", "count": 6, "example": "排位加油" },
+      { "word": "奶茶", "count": 5, "example": "我要喝奶茶" },
+      { "word": "专业", "count": 5, "example": "还是专业课" },
+      { "word": "谢谢", "count": 5, "example": "谢谢你呀" },
+      { "word": "画了", "count": 4, "example": "画了好几个小时" },
+      { "word": "终于", "count": 3, "example": "我去，忙碌的董师傅终于出门觅食了" }
+    ],
+    "letter": [
+      "敏敏：",
+      "生日快乐。",
+      "这是我和你认识后的第一个生日。",
+      "从六月那句“学姐，我要报考南通大学”开始，我们的聊天从几句客气，慢慢变成了每天的日常。",
+      "你会在深夜说“这个臭王者荣耀”，也会认真问我“打不打游戏”；会发来很多表情包，也会把今天的小事都讲给我听。",
+      "谢谢你愿意把那么多细碎的、好笑的、难过的时刻分给我。",
+      "新的一岁，希望你想喝的奶茶都能喝到，想打的排位都能赢。",
+      "希望你考试顺利，所有认真许下的愿望都有回音。",
+      "也希望你一直被温柔对待，像你对我那样。",
+      "如果以后还有第二个、第三个生日，我还想继续陪你过。",
+      "生日快乐，敏敏。",
+      "—— 你的朋友"
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 数据由页面里的 JSON 读取，方便直接修改。
+      const dataElement = document.getElementById("birthday-data");
+      let data;
+      try {
+        data = JSON.parse(dataElement.textContent);
+      } catch (error) {
+        // 数据出错时撤掉 js 标记，至少保留静态封面和标题可见。
+        document.documentElement.classList.remove("js");
+        console.error("生日数据 JSON 解析失败：", error);
+        return;
+      }
+
+      const timelineEl = document.getElementById("timeline");
+      const wordCloudEl = document.getElementById("wordCloud");
+      const letterLinesEl = document.getElementById("letterLines");
+      const letterCardEl = document.getElementById("letterCard");
+
+      // 小工具：创建元素并写入文本，避免把数据当 HTML 解析。
+      function createEl(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      // ============================================================
+      // 一、时间线
+      // ============================================================
+      function monthLabelFromDate(date) {
+        const month = Number(String(date).split(".")[1]);
+        const labels = [
+          "一月", "二月", "三月", "四月", "五月", "六月",
+          "七月", "八月", "九月", "十月", "十一月", "十二月"
+        ];
+        return labels[month - 1] || "";
+      }
+
+      data.timeline.forEach(function (item, index) {
+        const wrapper = createEl("article", "timeline-item reveal");
+        wrapper.style.setProperty("--delay", (index * 0.07) + "s");
+
+        const card = createEl("div", "timeline-card");
+
+        const meta = createEl("div", "timeline-meta");
+        const date = createEl("span", "timeline-date", item.date);
+        const month = createEl("span", "timeline-month", monthLabelFromDate(item.date));
+        meta.appendChild(date);
+        meta.appendChild(month);
+
+        const quote = createEl("p", "timeline-quote", item.quote);
+        const note = createEl("p", "timeline-note");
+        const noteLabel = createEl("span", "note-label", "旁白");
+        note.appendChild(noteLabel);
+        note.appendChild(document.createTextNode(item.note || ""));
+
+        card.appendChild(meta);
+        card.appendChild(quote);
+        card.appendChild(note);
+        wrapper.appendChild(card);
+        timelineEl.appendChild(wrapper);
+      });
+
+      // ============================================================
+      // 二、词云
+      // ============================================================
+      const wordColors = ["#E88969", "#D97B72", "#C58C65", "#B77360", "#E19A7E"];
+      const counts = data.words.map(function (item) { return item.count; });
+      const maxCount = Math.max.apply(null, counts);
+      const minCount = Math.min.apply(null, counts);
+
+      data.words.slice().sort(function (a, b) {
+        return b.count - a.count;
+      }).forEach(function (item, index) {
+        // 按频率拉开字号差距：高频词明显更大，小词也能被看见。
+        const ratio = maxCount === minCount ? 0.5 : (item.count - minCount) / (maxCount - minCount);
+        const fontSize = 14 + ratio * 32;
+        const tilt = index % 3 === 0 ? "-2deg" : index % 3 === 1 ? "1.5deg" : "0deg";
+
+        const word = createEl("button", "word", item.word);
+        word.type = "button";
+        word.title = "出现过 " + item.count + " 次";
+        word.setAttribute("aria-haspopup", "dialog");
+        word.setAttribute("aria-label", item.word + "，出现过 " + item.count + " 次，点击查看相关原话");
+        word.style.setProperty("--word-size", fontSize.toFixed(1) + "px");
+        word.style.setProperty("--word-color", wordColors[index % wordColors.length]);
+        word.style.setProperty("--tilt", tilt);
+        word.addEventListener("click", function () {
+          openWordModal(item, word);
+        });
+        wordCloudEl.appendChild(word);
+      });
+
+      // ============================================================
+      // 三、结尾信
+      // ============================================================
+      data.letter.forEach(function (line, index) {
+        const p = createEl("p", "letter-line");
+        p.style.setProperty("--line-index", index);
+        if (index === 0) p.classList.add("salutation");
+        if (index === data.letter.length - 1) p.classList.add("signature");
+        p.textContent = line || "";
+        letterLinesEl.appendChild(p);
+      });
+
+      // ============================================================
+      // 四、滚动出现动画
+      // ============================================================
+      const revealItems = document.querySelectorAll(".reveal");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: "0px 0px -36px 0px" });
+
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+
+        const letterObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              letterCardEl.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16 });
+
+        letterObserver.observe(letterCardEl);
+      } else {
+        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+        letterCardEl.classList.add("is-visible");
+      }
+
+      // ============================================================
+      // 五、随机抽卡
+      // ============================================================
+      const drawCard = document.getElementById("drawCard");
+      const drawQuote = document.getElementById("drawQuote");
+      const cardIndex = document.getElementById("cardIndex");
+      const drawBtn = document.getElementById("drawBtn");
+
+      let cardDeck = shuffle(data.cards.slice());
+      let currentCardIndex = 0;
+      let isFlipping = false;
+
+      function shuffle(list) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = list[i];
+          list[i] = list[j];
+          list[j] = temp;
+        }
+        return list;
+      }
+
+      function showCard(index) {
+        const quote = cardDeck[index];
+        drawQuote.textContent = quote;
+        drawQuote.classList.toggle("is-long", quote.replace(/\n/g, "").length > 26);
+        cardIndex.textContent = "第 " + String(index + 1).padStart(2, "0") + " / " + String(cardDeck.length).padStart(2, "0") + " 张";
+      }
+
+      function drawNextCard() {
+        if (isFlipping || cardDeck.length === 0) return;
+        isFlipping = true;
+        drawBtn.disabled = true;
+        drawBtn.firstChild.textContent = "正在翻开… ";
+
+        // 先翻到背面，在背面短暂停留时换掉正面的内容，再翻回来。
+        drawCard.classList.add("is-flipped");
+
+        window.setTimeout(function () {
+          currentCardIndex = (currentCardIndex + 1) % cardDeck.length;
+          if (currentCardIndex === 0) cardDeck = shuffle(data.cards.slice());
+          showCard(currentCardIndex);
+
+          window.setTimeout(function () {
+            drawCard.classList.remove("is-flipped");
+
+            window.setTimeout(function () {
+              isFlipping = false;
+              drawBtn.disabled = false;
+              drawBtn.firstChild.textContent = "再抽一次回忆 ";
+            }, 640);
+          }, 240);
+        }, 640);
+      }
+
+      if (cardDeck.length > 0) showCard(0);
+
+      drawBtn.addEventListener("click", drawNextCard);
+      drawCard.addEventListener("click", drawNextCard);
+      drawCard.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          drawNextCard();
+        }
+      });
+
+      // ============================================================
+      // 六、词云弹窗
+      // ============================================================
+      const wordModal = document.getElementById("wordModal");
+      const modalWord = document.getElementById("modalWord");
+      const modalCount = document.getElementById("modalCount");
+      const modalQuote = document.getElementById("modalQuote");
+      const modalClose = document.getElementById("modalClose");
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      let lastFocusedElement = null;
+
+      function openWordModal(item, sourceButton) {
+        lastFocusedElement = sourceButton;
+        modalWord.textContent = item.word;
+        modalCount.textContent = "在我们的聊天里出现过 " + item.count + " 次";
+        modalQuote.textContent = "“" + item.example + "”";
+        wordModal.hidden = false;
+        document.body.classList.add("modal-open");
+        // 强制浏览器先应用 hidden=false，再开始淡入。
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            wordModal.classList.add("is-open");
+          });
+        });
+        modalClose.focus();
+      }
+
+      function closeWordModal() {
+        wordModal.classList.remove("is-open");
+        document.body.classList.remove("modal-open");
+        window.setTimeout(function () {
+          wordModal.hidden = true;
+          if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
+          }
+        }, 290);
+      }
+
+      modalClose.addEventListener("click", closeWordModal);
+      modalBackdrop.addEventListener("click", closeWordModal);
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !wordModal.hidden) closeWordModal();
+      });
+
+      // ============================================================
+      // 七、封面按钮与最终点击绽放
+      // ============================================================
+      document.getElementById("openStory").addEventListener("click", function () {
+        document.getElementById("story").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      const heartLayer = document.getElementById("heartLayer");
+      const finale = document.getElementById("finale");
+      const bloomBtn = document.getElementById("bloomBtn");
+      const heartShapes = ["♥", "♡", "✦", "✿"];
+      const heartColors = ["#F18E73", "#EA7D76", "#F4A38B", "#D96C72", "#F5B36E"];
+
+      function bloomAt(clientX, clientY) {
+        // 系统开启“减少动态效果”时，仍然保留一个小小的回应，但收短范围。
+        const count = reduceMotion ? 12 : 26;
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement("span");
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const distance = reduceMotion
+            ? 28 + Math.random() * 44
+            : 52 + Math.random() * 128;
+          const size = 12 + Math.random() * 16;
+          const tx = Math.cos(angle) * distance;
+          const ty = Math.sin(angle) * distance - 22 - Math.random() * 26;
+
+          particle.className = "heart-particle";
+          particle.textContent = heartShapes[Math.floor(Math.random() * heartShapes.length)];
+          particle.style.left = clientX + "px";
+          particle.style.top = clientY + "px";
+          particle.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+          particle.style.fontSize = size.toFixed(0) + "px";
+          particle.style.setProperty("--tx", tx.toFixed(1) + "px");
+          particle.style.setProperty("--ty", ty.toFixed(1) + "px");
+          particle.style.setProperty("--scale", (0.8 + Math.random() * 0.8).toFixed(2));
+          particle.style.setProperty("--rot", (Math.random() * 180 - 90).toFixed(0) + "deg");
+          heartLayer.appendChild(particle);
+
+          window.setTimeout(function () {
+            particle.remove();
+          }, 1100);
+        }
+      }
+
+      finale.addEventListener("pointerdown", function (event) {
+        if (event.button !== undefined && event.button !== 0) return;
+        bloomAt(event.clientX, event.clientY);
+      });
+
+      // 键盘聚焦按钮后按回车 / 空格，在按钮中心绽放。
+      bloomBtn.addEventListener("click", function (event) {
+        if (event.detail !== 0) return; // 鼠标和触屏已经由 pointerdown 处理
+        const rect = bloomBtn.getBoundingClientRect();
+        bloomAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+
+    })();
+  </script>
+</body>
+</html>
